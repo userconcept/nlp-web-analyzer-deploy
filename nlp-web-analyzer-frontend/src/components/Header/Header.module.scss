@@ -1,0 +1,99 @@
+@use '../../assets/styles/vars' as v;
+@use '../../assets/styles/mixins' as m;
+
+.Header {
+    position: sticky;
+    top: 0;
+    padding: m.rem(16) 0;
+    background-color: var(--color-surface-container);
+    z-index: 1;
+
+    &_NavHeader_open {
+
+        & .Header__NavHeader {
+            transform: translateY(0);
+            z-index: 1;
+
+            @include m.media_1200_min_width {
+                transform: translate(-50%, -50%);
+                z-index: auto;
+            }
+        }
+
+        & .Header__overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            @include m.color_light_overlay;
+
+            @include m.media_1200_min_width {
+                position: static;
+                top: auto;
+                left: auto;
+                right: auto;
+                bottom: auto;
+                background-color: transparent;
+                backdrop-filter: none;
+            }
+        }
+    }
+
+    &__container {
+        display: flex;
+        padding: 0 m.rem(16);
+
+        @include m.media_1200_min_width {
+            max-width: m.rem(1200);
+            margin: 0 auto;
+            position: relative;
+        }
+    }
+
+    &__Logo {
+        color: var(--color-on-surface);
+
+        @include m.media_1200_min_width {
+            display: flex;
+        }
+    }
+
+    &__NavHeader {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        transform: translateY(100%);
+        transition: transform v.$transition_05;
+
+        @include m.media_1200_min_width {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            right: auto;
+            bottom: auto;
+            transform: translate(-50%, -50%);
+            transition: transform v.$transition_none;
+        }
+    }
+
+    &__ButtonNav,
+    &__ButtonSquare {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    &__ButtonNav {
+        margin-left: m.rem(12);
+
+        @include m.media_1200_min_width {
+            display: none;
+        }
+    }
+
+    &__ButtonSquare {
+        margin-left: auto;
+    }
+}

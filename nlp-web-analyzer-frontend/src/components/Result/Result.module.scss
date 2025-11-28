@@ -1,0 +1,16 @@
+@use '../../assets/styles/mixins' as m;
+
+.Result {
+
+    &__Title {
+        margin: 0;
+    }
+
+    &__Text {
+        margin: m.rem(16) 0 0;
+    }
+
+    &__Data {
+        margin-top: m.rem(20);
+    }
+}

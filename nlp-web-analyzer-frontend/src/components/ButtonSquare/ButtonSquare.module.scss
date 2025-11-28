@@ -1,0 +1,39 @@
+@use '../../assets/styles/mixins' as m;
+
+.ButtonSquare {
+    width: m.rem(48);
+    height: m.rem(48);
+    border: m.rem(1) solid transparent;
+    padding: 0;
+    font: inherit;
+    overflow: visible;
+    text-transform: none;
+    color: inherit;
+    background-color: transparent;
+    cursor: pointer;
+
+    svg {
+        width: m.rem(24);
+        height: m.rem(24);
+    }
+
+    &_base {
+
+        svg {
+            fill: currentColor;
+        }
+    }
+
+    &__text {
+        width: 1px;
+        height: 1px;
+        position: absolute;
+        overflow: hidden;
+        white-space: nowrap;
+        clip-path: inset(50%);
+    }
+}
+
+a.ButtonSquare {
+    text-decoration: none;
+}

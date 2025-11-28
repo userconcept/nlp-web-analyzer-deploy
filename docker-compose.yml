@@ -1,0 +1,35 @@
+services:
+
+  python-nlp:
+    build:
+      context: ./nlp-web-analyzer-nlp
+      dockerfile: Dockerfile
+    env_file:
+      - ./env/prod/.env.python-nlp
+    container_name: python-nlp
+    ports:
+      - "8000:8000"
+
+  backend:
+    build:
+      context: ./nlp-web-analyzer-backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./env/prod/.env.backend
+    container_name: nlp-backend
+    depends_on:
+      - python-nlp
+    ports:
+      - "4000:4000"
+
+  frontend:
+    build:
+      context: ./nlp-web-analyzer-frontend
+      dockerfile: Dockerfile.prod
+    env_file:
+      - ./env/prod/.env.frontend
+    container_name: nlp-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"

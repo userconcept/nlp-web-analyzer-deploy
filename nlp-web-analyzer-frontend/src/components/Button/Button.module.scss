@@ -1,0 +1,28 @@
+@use '../../assets/styles/mixins' as m;
+
+.Button {
+    border: m.rem(1) solid transparent;
+    padding: m.rem(11) m.rem(20);
+    font: inherit;
+    overflow: visible;
+    text-transform: none;
+    color: inherit;
+    background-color: transparent;
+    border-radius: m.rem(8);
+    cursor: pointer;
+
+    &_base {
+        border-color: var(--color-surface-container);
+        background-color: var(--color-surface-container);
+    }
+
+    &_primary {
+        border-color: var(--color-primary);
+        color: var(--color-on-primary);
+        background-color: var(--color-primary);
+    }
+}
+
+a.Button {
+    text-decoration: none;
+}

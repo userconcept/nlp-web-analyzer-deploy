@@ -1,0 +1,29 @@
+@use '../../assets/styles/mixins' as m;
+
+.Input {
+    height: m.rem(48);
+    outline: none;
+    border: m.rem(1) solid transparent;
+    padding: m.rem(11) m.rem(20);
+    font: inherit;
+    overflow: visible;
+    color: inherit;
+    background-color: transparent;
+    border-radius: m.rem(8);
+
+    &_base {
+        border-color: var(--color-surface-container);
+        background-color: var(--color-surface-container);
+    }
+
+    &_primary {
+        border-color: var(--color-primary);
+        color: var(--color-on-primary);
+        background-color: var(--color-primary);
+    }
+
+    &::placeholder {
+        opacity: 1;
+        color: inherit;
+    }
+}

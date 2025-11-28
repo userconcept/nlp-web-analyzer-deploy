@@ -1,0 +1,22 @@
+@use '../../assets/styles/mixins' as m;
+
+.Copyright {
+    display: flex;
+
+    &__symbol,
+    &__year {
+        padding: m.rem(12) 0;
+    }
+
+    &__link {
+        padding: m.rem(12) m.rem(16);
+        color: var(--color-on-surface);
+
+        &:hover {
+
+            @include m.media_1200_min_width {
+                text-decoration: none;
+            }
+        }
+    }
+}

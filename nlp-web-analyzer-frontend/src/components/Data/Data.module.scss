@@ -1,0 +1,10 @@
+@use '../../assets/styles/mixins' as m;
+
+.Data {
+    margin: 0;
+    padding: m.rem(16);
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+    border-radius: m.rem(8);
+    overflow-x: auto;
+}

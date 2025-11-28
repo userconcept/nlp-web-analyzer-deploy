@@ -1,0 +1,42 @@
+@use '../../assets/styles/mixins' as m;
+
+.Logo {
+    color: inherit;
+    text-decoration: none;
+
+    svg {
+        fill: currentColor;
+
+        &:first-of-type {
+            display: block;
+            width: m.rem(48);
+            height: m.rem(48);
+        }
+
+        &:last-of-type {
+            display: none;
+
+            @include m.media_1200_min_width {
+                width: m.rem(256);
+                height: m.rem(48);
+            }
+        }
+
+        &:first-of-type,
+        &:last-of-type {
+
+            @include m.media_1200_min_width {
+                display: initial;
+            }
+        }
+    }
+
+    &__text {
+        width: 1px;
+        height: 1px;
+        position: absolute;
+        overflow: hidden;
+        white-space: nowrap;
+        clip-path: inset(50%);
+    }
+}

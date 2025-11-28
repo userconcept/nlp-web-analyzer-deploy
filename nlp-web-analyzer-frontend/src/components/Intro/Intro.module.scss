@@ -1,0 +1,35 @@
+@use '../../assets/styles/mixins' as m;
+
+.Intro {
+    padding: m.rem(32) 0;
+
+    &__container {
+        max-width: m.rem(360);
+        padding: 0 m.rem(16);
+
+        @include m.media_1200_min_width {
+            margin: 0 auto;
+        }
+    }
+
+    &__Title {
+        margin: 0;
+    }
+
+    &__Text {
+        margin: m.rem(16) 0 0;
+    }
+
+    &__Input,
+    &__Button {
+        display: block;
+        width: 100%;
+    }
+
+    &__Input,
+    &__Button,
+    &__ResultError,
+    &__Result {
+        margin-top: m.rem(20);
+    }
+}
